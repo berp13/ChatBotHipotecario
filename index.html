@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot de la Oficina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Embedded Tailwind CSS styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .p-4 { padding: 1rem; }
+        .flex { display: flex; }
+        .justify-center { justify-content: center; }
+        .items-center { align-items: center; }
+        .min-h-screen { min-height: 100vh; }
+        .bg-white { background-color: #fff; }
+        .rounded-2xl { border-radius: 1rem; }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .w-full { width: 100%; }
+        .max-w-lg { max-width: 32rem; }
+        .overflow-hidden { overflow: hidden; }
+        .flex-col { flex-direction: column; }
+        .h-\[80vh\] { height: 80vh; }
+        .md\:h-\[70vh\] { height: 70vh; }
+        .bg-\[\#003366\] { background-color: #003366; }
+        .text-white { color: #fff; }
+        .text-center { text-align: center; }
+        .font-bold { font-weight: 700; }
+        .text-xl { font-size: 1.25rem; }
+        .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+        .flex-1 { flex: 1; }
+        .overflow-y-auto { overflow-y: auto; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .justify-start { justify-content: flex-start; }
+        .bg-gray-200 { background-color: #e5e7eb; }
+        .text-gray-800 { color: #1f2937; }
+        .p-3 { padding: 0.75rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .max-w-\[80\%\] { max-width: 80%; }
+        .break-words { overflow-wrap: break-word; }
+        .bg-gray-50 { background-color: #f9fafb; }
+        .border-t { border-top-width: 1px; }
+        .border-gray-200 { border-color: #e5e7eb; }
+        .space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .border { border-width: 1px; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+        .focus\:ring-2:focus { box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5); }
+        .focus\:ring-blue-500:focus { box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); }
+        .transition-colors { transition-property: background-color, border-color, color, fill, stroke; }
+        .duration-300 { transition-duration: 0.3s; }
+        .hover\:bg-\[\#002d58\]:hover { background-color: #002d58; }
+        .w-6 { width: 1.5rem; }
+        .h-6 { height: 1.5rem; }
+        .justify-end { justify-content: flex-end; }
+        .bg-\[\#ffbb00\] { background-color: #ffbb00; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .bg-gray-900 { background-color: #111827; }
+        .bg-opacity-50 { background-color: rgba(17, 24, 39, 0.5); }
+        .hidden { display: none; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .max-w-sm { max-width: 24rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .bg-blue-100 { background-color: #dbeafe; }
+
+
+        @media (min-width: 768px) {
+            .md\:h-\[70vh\] { height: 70vh; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 flex justify-center items-center min-h-screen">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col h-[80vh] md:h-[70vh]">
+        <!-- Chat Header -->
+        <div class="p-4 bg-[#003366] text-white text-center font-bold text-xl rounded-t-2xl">
+            Licenciado Chilaquil
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+            <!-- Initial bot message -->
+            <div class="flex justify-start">
+                <div class="bg-blue-100 text-gray-800 p-3 rounded-xl max-w-[80%] break-words">
+                    Te comunicas con la mera pólvora del cuete. Pregunta lo que necesites sobre la oficina hipotecaria. Yo soy la pila del control.
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="chat-form" class="p-4 bg-gray-50 border-t border-gray-200 flex items-center space-x-2">
+            <input type="text" id="user-input" placeholder="Escribe tu pregunta..."
+                   class="flex-1 p-3 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button type="submit"
+                    class="bg-[#003366] text-white rounded-full p-3 transition-colors duration-300 hover:bg-[#002d58] focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.77 59.77 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5"/>
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <!-- Custom Alert/Message Box -->
+    <div id="message-box" class="fixed inset-0 bg-gray-900 bg-opacity-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm w-full text-center">
+            <p id="message-text" class="text-gray-800 mb-4 text-lg"></p>
+            <button id="close-message" class="px-6 py-2 bg-[#003366] text-white rounded-full hover:bg-[#002d58]">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Main function to initialize the chatbot
+        window.onload = function() {
+            const chatMessages = document.getElementById('chat-messages');
+            const chatForm = document.getElementById('chat-form');
+            const userInput = document.getElementById('user-input');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+            const closeMessageButton = document.getElementById('close-message');
+
+            // Predefined knowledge base
+            const knowledgeBase = {
+                'horario': 'El horario de la oficina es de matutino: 8-5 pm y vespertino 11-8pm',
+                'politica vacaciones': 'Las solicitudes de vacaciones deben enviarse a tu supervisor con al menos dos semanas de anticipación.',
+                'seguro medico': 'El seguro médico cubre consultas generales y especialidades. Para más detalles, revisa el manual del empleado.',
+                'beneficios': 'Los beneficios incluyen seguro de salud, plan de jubilación y descuentos en gimnasios.',
+                'equipo': 'Si necesitas nuevo equipo, por favor, envía una solicitud al departamento de TI.',
+                'calendario': 'Puedes encontrar el calendario de eventos y reuniones de la empresa en la intranet.',
+                'vacaciones': 'Las solicitudes de vacaciones deben enviarse a tu supervisor con al menos dos semanas de anticipación.',
+                'reembolso': 'Para solicitar un reembolso de gastos, completa el formulario en línea en la sección de contabilidad de la intranet.',
+                'reunion': 'Puedes reservar salas de reunión a través del sistema de reservas en línea.',
+                'cambiar contraseña': 'Para cambiar tu contraseña debes entrar al portal interno, ir a Configuración > Seguridad > Cambiar contraseña.',
+                'acceder al correo': 'Debes contactar al área de soporte técnico al correo soporte@empresa.com o al teléfono interno 1234.',
+                'manual de vacaciones': 'El manual de vacaciones se encuentra en el portal de documentos internos, sección Recursos Humanos.',
+                'solicitud de vacaciones': 'La solicitud de vacaciones debe hacerse desde el portal de RH, en la sección Trámites > Vacaciones.',
+                'manual de nómina': 'El manual de nómina está disponible en el portal de documentos internos, sección Finanzas.'
+            };
+
+            // Function to add a message to the chat
+            function addMessage(sender, text) {
+                const messageDiv = document.createElement('div');
+                const messageBubble = document.createElement('div');
+                messageBubble.textContent = text;
+                messageBubble.className = 'p-3 rounded-xl max-w-[80%] break-words';
+                
+                if (sender === 'user') {
+                    messageDiv.className = 'flex justify-end';
+                    messageBubble.classList.add('bg-[#ffbb00]', 'text-gray-800');
+                } else {
+                    messageDiv.className = 'flex justify-start';
+                    messageBubble.classList.add('bg-blue-100', 'text-gray-800');
+                }
+
+                messageDiv.appendChild(messageBubble);
+                chatMessages.appendChild(messageDiv);
+                // Scroll to the bottom
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Function to handle the chat response
+            function getBotResponse(userMessage) {
+                // Normalize the user's message for better matching
+                const normalizedMessage = userMessage.toLowerCase().trim();
+
+                // Search for a keyword match in the knowledge base
+                for (const key in knowledgeBase) {
+                    if (normalizedMessage.includes(key)) {
+                        return knowledgeBase[key];
+                    }
+                }
+
+                // If no match is found
+                return 'Lo siento, no tengo información sobre eso. ¿Puedes ser más específico?';
+            }
+
+            // Handle form submission
+            chatForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent page reload
+                const message = userInput.value.trim();
+                
+                if (message === '') {
+                    showMessage('Por favor, escribe un mensaje para continuar.');
+                    return;
+                }
+
+                // Display user message immediately
+                addMessage('user', message);
+                userInput.value = '';
+
+                // Simulate a small delay before the bot responds
+                setTimeout(() => {
+                    const botResponse = getBotResponse(message);
+                    addMessage('bot', botResponse);
+                }, 500);
+            });
+
+            // Function to show a custom message box
+            function showMessage(text) {
+                messageText.textContent = text;
+                messageBox.classList.remove('hidden');
+            }
+
+            // Hide the message box when the button is clicked
+            closeMessageButton.addEventListener('click', () => {
+                messageBox.classList.add('hidden');
+            });
+        };
+    </script>
+</body>
+</html>
